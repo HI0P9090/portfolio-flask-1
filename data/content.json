@@ -1,0 +1,136 @@
+{
+  "about": {
+    "greeting": "Hello, I am",
+    "full_name": "Duke Lance E. Torres",
+    "short_name": "Lance Torres",
+    "role": "Aspiring Full Stack IT Student",
+    "tag": "BSIT // FEU CAVITE",
+    "photo": "assets/images/torresPhoto.png",
+    "paragraphs": [
+      "I am currently taking **BSIT at FEU Cavite - Philippines**. Learning every opportunity I get in this course—building hands-on skills across **Python**, **C++**, **Graphic Design**, **Soldering/Welding**, and modern web development."
+    ]
+  },
+  "skills": [
+    {
+      "id": "46efd9a4",
+      "name": "Python",
+      "group": "core"
+    },
+    {
+      "id": "ca9ed894",
+      "name": "C++",
+      "group": "core"
+    },
+    {
+      "id": "2c24cc76",
+      "name": "Graphic Design",
+      "group": "core"
+    },
+    {
+      "id": "0e5c9cb1",
+      "name": "Soldering",
+      "group": "core"
+    },
+    {
+      "id": "156aea19",
+      "name": "HTML & CSS",
+      "group": "more"
+    },
+    {
+      "id": "0a6d766b",
+      "name": "JavaScript",
+      "group": "more"
+    },
+    {
+      "id": "beca92b6",
+      "name": "UI/UX Prototyping",
+      "group": "more"
+    },
+    {
+      "id": "a3b79a2d",
+      "name": "Git & VS Code",
+      "group": "more"
+    },
+    {
+      "id": "3b2f0d1e",
+      "name": "Welding",
+      "group": "more"
+    }
+  ],
+  "certificates": [
+    {
+      "id": "99c7afb4",
+      "name": "Cyber security",
+      "status": "Completed",
+      "img": "assets/certificates/bsit-degree.png"
+    },
+    {
+      "id": "aa85ac18",
+      "name": "Resume",
+      "status": "Loading",
+      "img": "assets/resume/resume.png"
+    },
+    {
+      "id": "6d961100",
+      "name": "TESDA National Certificate",
+      "status": "Completed",
+      "img": "assets/certificates/ncII.jpg"
+    },
+    {
+      "id": "cee6bbba",
+      "name": "TESDA National Certificate",
+      "status": "Completed",
+      "img": "assets/certificates/ncII.jpg"
+    }
+  ],
+  "projects": [
+    {
+      "id": "00acae72",
+      "tag": "01 // Featured Build",
+      "title": "Pomadoro Timer WebApp",
+      "description": "Pomodoro Timer with added tasks featurewith working alarms and some snappy UI. Inspired by marvel anti-hero Task Master",
+      "stack": [
+        "HTML/CSS",
+        "JavaScript"
+      ],
+      "url": "https://relaxed-cendol-9e1382.netlify.app/"
+    },
+    {
+      "id": "7382c970",
+      "tag": "02 // Web Platform",
+      "title": "Strava-Like Web Dashboard",
+      "description": "Companion performance dashboard focusing on responsive UI cards, progress summaries, and interactive user activity feeds.",
+      "stack": [
+        "HTML",
+        "UI Design",
+        "CSS",
+        "Graphic Design"
+      ],
+      "url": "https://hi0p9090.github.io/finals-website-final/"
+    }
+  ],
+  "contact": {
+    "email": "torreslance699@gmail.com",
+    "phone": "0995-019-8246",
+    "socials": [
+      {
+        "key": "instagram",
+        "name": "Instagram",
+        "label": "IG / X: @lanceto_",
+        "url": "https://www.instagram.com/lanceto_/"
+      },
+      {
+        "key": "facebook",
+        "name": "Facebook",
+        "label": "FB: Duke Lance",
+        "url": "https://www.facebook.com/duke.lance.e.torres/"
+      },
+      {
+        "key": "github",
+        "name": "GitHub",
+        "label": "GitHub / ID: HI0P9090",
+        "url": "https://github.com/HI0P9090"
+      }
+    ]
+  }
+}

@@ -1,0 +1,244 @@
+{% extends "admin/base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block body %}
+
+<header class="topbar">
+  <strong class="brand">Portfolio Admin</strong>
+  <nav>
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#certs">Certificates</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="topbar-right">
+    <a class="btn ghost small" href="{{ url_for('index') }}" target="_blank" rel="noopener">View site &#8599;</a>
+    {% if password_enabled %}
+    <form method="post" action="{{ url_for('admin.logout') }}">
+      <input type="hidden" name="csrf" value="{{ csrf }}">
+      <button class="btn ghost small" type="submit">Log out</button>
+    </form>
+    {% endif %}
+  </div>
+</header>
+
+<main class="wrap">
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+    <div class="flashes">
+      {% for cat, msg in messages %}<div class="flash {{ cat }}">{{ msg }}</div>{% endfor %}
+    </div>
+    {% endif %}
+  {% endwith %}
+
+  <!--  ABOUT  -->
+  <section class="card" id="about">
+    <form method="post" action="{{ url_for('admin.about_save') }}">
+      <input type="hidden" name="csrf" value="{{ csrf }}">
+      <div class="card-head">
+        <h2>About</h2>
+        {# Keep this Save button FIRST in the form so pressing Enter saves instead of removing a paragraph. #}
+        <button class="btn primary" type="submit" name="action" value="save">Save about</button>
+      </div>
+
+      <div class="grid2">
+        <label>Greeting (small text above your name)
+          <input name="greeting" value="{{ about.greeting }}" maxlength="80">
+        </label>
+        <label>Big name (hero title)
+          <input name="short_name" value="{{ about.short_name }}" maxlength="60" required>
+        </label>
+        <label>Full name (top-left logo)
+          <input name="full_name" value="{{ about.full_name }}" maxlength="80" required>
+        </label>
+        <label>Role
+          <input name="role" value="{{ about.role }}" maxlength="100" required>
+        </label>
+        <label>Label under your photo
+          <input name="tag" value="{{ about.tag }}" maxlength="60" required>
+        </label>
+      </div>
+
+      <h3>Paragraphs</h3>
+      <p class="hint">Put **double asterisks** around words to make them bold.</p>
+      {% for p in about.paragraphs %}
+      <div class="para">
+        <textarea name="paragraph" rows="4" maxlength="3000">{{ p }}</textarea>
+        <button class="btn danger small" type="submit" name="remove" value="{{ loop.index0 }}"
+                onclick="return confirm('Remove this paragraph?')">Remove</button>
+      </div>
+      {% endfor %}
+      <button class="btn" type="submit" name="action" value="add">+ Add paragraph</button>
+    </form>
+  </section>
+
+  <!--  SKILLS -->
+  <section class="card" id="skills">
+    <div class="card-head"><h2>Skills</h2></div>
+
+    <h3>Core skills <span class="muted">always visible</span></h3>
+    <div class="chips">
+      {% for s in skills if s.group == 'core' %}
+      <form method="post" action="{{ url_for('admin.skill_delete', sid=s.id) }}" class="chip">
+        <input type="hidden" name="csrf" value="{{ csrf }}">
+        <span>{{ s.name }}</span>
+        <button class="x" type="submit" title="Remove" aria-label="Remove {{ s.name }}">&#10005;</button>
+      </form>
+      {% else %}<p class="muted">None yet.</p>{% endfor %}
+    </div>
+
+    <h3>More skills <span class="muted">appear after &ldquo;View More&rdquo;</span></h3>
+    <div class="chips">
+      {% for s in skills if s.group == 'more' %}
+      <form method="post" action="{{ url_for('admin.skill_delete', sid=s.id) }}" class="chip">
+        <input type="hidden" name="csrf" value="{{ csrf }}">
+        <span>{{ s.name }}</span>
+        <button class="x" type="submit" title="Remove" aria-label="Remove {{ s.name }}">&#10005;</button>
+      </form>
+      {% else %}<p class="muted">None yet.</p>{% endfor %}
+    </div>
+
+    <form method="post" action="{{ url_for('admin.skill_add') }}" class="inline-add">
+      <input type="hidden" name="csrf" value="{{ csrf }}">
+      <input name="name" placeholder="New skill name" maxlength="60" required>
+      <select name="group">
+        <option value="core">Core skills</option>
+        <option value="more">More skills</option>
+      </select>
+      <button class="btn primary" type="submit">+ Add skill</button>
+    </form>
+  </section>
+
+  <!-- CERTIFICATES -->
+  <section class="card" id="certs">
+    <div class="card-head"><h2>Certificates</h2></div>
+
+    {% for c in certs %}
+    <article class="item">
+      <div class="item-head">
+        <strong>{{ c.name }}</strong>
+        <form method="post" action="{{ url_for('admin.cert_delete', cid=c.id) }}"
+              onsubmit="return confirm('Remove this certificate?')">
+          <input type="hidden" name="csrf" value="{{ csrf }}">
+          <button class="btn danger small" type="submit">Remove</button>
+        </form>
+      </div>
+      <form method="post" action="{{ url_for('admin.cert_save', cid=c.id) }}"
+            enctype="multipart/form-data" class="item-body">
+        <input type="hidden" name="csrf" value="{{ csrf }}">
+        <div class="thumb">
+          {% if c.img %}
+          <img src="{{ url_for('static', filename=c.img) }}" alt=""
+               onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Picture missing'}))">
+          {% else %}<span>No picture</span>{% endif %}
+        </div>
+        <div class="fields">
+          <label>Name
+            <input name="name" value="{{ c.name }}" maxlength="100" required>
+          </label>
+          <label>Status
+            <select name="status">
+              {% for s in statuses %}<option value="{{ s }}"{% if c.status == s %} selected{% endif %}>{{ s }}</option>{% endfor %}
+            </select>
+          </label>
+          <label>Change picture <span class="muted">(leave empty to keep the current one)</span>
+            <input type="file" name="image" accept="image/png,image/jpeg,image/gif,image/webp">
+          </label>
+          <div><button class="btn primary" type="submit">Save changes</button></div>
+        </div>
+      </form>
+    </article>
+    {% else %}<p class="muted">No certificates yet.</p>{% endfor %}
+
+    <details class="add-box">
+      <summary>+ Add a certificate</summary>
+      <form method="post" action="{{ url_for('admin.cert_add') }}" enctype="multipart/form-data" class="fields">
+        <input type="hidden" name="csrf" value="{{ csrf }}">
+        <label>Name <input name="name" maxlength="100" required></label>
+        <label>Status
+          <select name="status">
+            {% for s in statuses %}<option value="{{ s }}"{% if s == 'Completed' %} selected{% endif %}>{{ s }}</option>{% endfor %}
+          </select>
+        </label>
+        <label>Picture <input type="file" name="image" accept="image/png,image/jpeg,image/gif,image/webp"></label>
+        <div><button class="btn primary" type="submit">Add certificate</button></div>
+      </form>
+    </details>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="card" id="projects">
+    <div class="card-head"><h2>Projects</h2></div>
+
+    {% for p in projects %}
+    <article class="item">
+      <div class="item-head">
+        <strong>{{ p.title }}</strong>
+        <form method="post" action="{{ url_for('admin.project_delete', pid=p.id) }}"
+              onsubmit="return confirm('Remove this project?')">
+          <input type="hidden" name="csrf" value="{{ csrf }}">
+          <button class="btn danger small" type="submit">Remove</button>
+        </form>
+      </div>
+      <form method="post" action="{{ url_for('admin.project_save', pid=p.id) }}" class="fields">
+        <input type="hidden" name="csrf" value="{{ csrf }}">
+        <div class="grid2">
+          <label>Name <input name="title" value="{{ p.title }}" maxlength="100" required></label>
+          <label>Small label <input name="tag" value="{{ p.tag }}" maxlength="60"></label>
+        </div>
+        <label>Details <textarea name="description" rows="3" maxlength="800">{{ p.description }}</textarea></label>
+        <label>Tech used <span class="muted">(separate with commas)</span>
+          <input name="stack" value="{{ p.stack|join(', ') }}">
+        </label>
+        <label>Project link <input name="url" value="{{ p.url }}" placeholder="https://..." maxlength="500"></label>
+        <div><button class="btn primary" type="submit">Save changes</button></div>
+      </form>
+    </article>
+    {% else %}<p class="muted">No projects yet.</p>{% endfor %}
+
+    <details class="add-box">
+      <summary>+ Add a project</summary>
+      <form method="post" action="{{ url_for('admin.project_add') }}" class="fields">
+        <input type="hidden" name="csrf" value="{{ csrf }}">
+        <div class="grid2">
+          <label>Name <input name="title" maxlength="100" required></label>
+          <label>Small label <span class="muted">(optional, e.g. 03 // Web App)</span>
+            <input name="tag" maxlength="60">
+          </label>
+        </div>
+        <label>Details <textarea name="description" rows="3" maxlength="800"></textarea></label>
+        <label>Tech used <span class="muted">(separate with commas)</span> <input name="stack"></label>
+        <label>Project link <input name="url" placeholder="https://..." maxlength="500"></label>
+        <div><button class="btn primary" type="submit">Add project</button></div>
+      </form>
+    </details>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="card" id="contact">
+    <form method="post" action="{{ url_for('admin.contact_save') }}">
+      <input type="hidden" name="csrf" value="{{ csrf }}">
+      <div class="card-head">
+        <h2>Contacts &amp; Socials</h2>
+        <button class="btn primary" type="submit">Save contacts</button>
+      </div>
+
+      <div class="grid2">
+        <label>Email <input type="email" name="email" value="{{ contact.email }}" maxlength="120"></label>
+        <label>Phone number <input name="phone" value="{{ contact.phone }}" maxlength="40"></label>
+      </div>
+
+      {% for s in contact.socials %}
+      <h3>{{ s.name }}</h3>
+      <div class="grid2">
+        <label>Button text <input name="label_{{ s.key }}" value="{{ s.label }}" maxlength="60"></label>
+        <label>Link <input name="url_{{ s.key }}" value="{{ s.url }}" placeholder="https://..." maxlength="500"></label>
+      </div>
+      {% endfor %}
+      <p class="hint">Leave a link empty to hide that button on the site.</p>
+    </form>
+  </section>
+
+</main>
+{% endblock %}
